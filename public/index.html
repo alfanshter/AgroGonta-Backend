@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Greenhouse Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🌱 Greenhouse Control</h1>
+
+  <div class="card">
+    <h3>Mode Control</h3>
+    <button onclick="setMode('manual')">Manual</button>
+    <button onclick="setMode('auto')">Auto</button>
+  </div>
+
+  <div class="card">
+    <h3>Jadwal Auto</h3>
+    <input type="time" id="jam">
+    <input type="number" id="durasi" placeholder="Durasi (detik)">
+    <button onclick="addSchedule()">Tambah Jadwal</button>
+    <ul id="jadwal-list"></ul>
+    <button onclick="sendSchedule()">Kirim ke ESP32</button>
+  </div>
+
+  <div class="card">
+    <h3>Status Terakhir</h3>
+    <table id="status-table">
+      <thead>
+        <tr><th>Waktu</th><th>Topic</th><th>Message</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
